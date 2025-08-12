@@ -537,8 +537,9 @@ server = JsonServer(app)
 server.parse_config()
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))  # Use Render's PORT or default 8000
     uvicorn.run(
-        "server:app",             # refers to `app` in `server.py`
-        host="127.0.0.1",
-        port=8000,
+        "server:app",
+        host="0.0.0.0",  # listen on all interfaces
+        port=port,
     )
