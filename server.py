@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional, Literal
 import uvicorn
 import utils.collection_utils as collection_utils
@@ -533,6 +534,13 @@ class JsonServer:
         print(f"Reset datasets: {loaded_keys}")
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 server = JsonServer(app)
 server.parse_config()
 
